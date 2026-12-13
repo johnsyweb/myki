@@ -310,13 +310,20 @@ input[type='checkbox'] {
   font-weight: 700;
 }
 
+.notes ul,
 .sources ul {
   margin: 0 0 1rem;
   padding-left: 1.2rem;
 }
 
+.notes li,
 .sources li {
   margin-bottom: 0.55rem;
+}
+
+.sources h3 {
+  margin: 1.1rem 0 0.6rem;
+  font-size: 1.05rem;
 }
 
 .disclaimer {
