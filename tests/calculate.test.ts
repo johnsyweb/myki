@@ -6,7 +6,7 @@ const officeCommuter = {
   turning18: false,
   zone: '1+2' as const,
   weekdayDaysPerWeek: 5,
-  weekendDaysPerWeek: 0.5,
+  weekendDaysPerYear: 26,
   leaveWeeksPerYear: 4,
   includeSecondYear: true,
   asOf: new Date('2026-12-13T12:00:00+11:00'),
@@ -46,7 +46,7 @@ describe('calculate', () => {
     const result = calculate({
       ...officeCommuter,
       weekdayDaysPerWeek: 1,
-      weekendDaysPerWeek: 0,
+      weekendDaysPerYear: 0,
       leaveWeeksPerYear: 0,
     });
     expect(result.verdict).toBe('skip');

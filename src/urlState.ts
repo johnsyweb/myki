@@ -6,7 +6,7 @@ const DEFAULTS: CalculatorInputs = {
   turning18: false,
   zone: '1+2',
   weekdayDaysPerWeek: 5,
-  weekendDaysPerWeek: 0.5,
+  weekendDaysPerYear: 26,
   leaveWeeksPerYear: 4,
   includeSecondYear: true,
 };
@@ -37,6 +37,29 @@ function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
+function fromLegacyWeeklyWeekends(value: string): number {
+  const n = parseNumber(value, DEFAULTS.weekendDaysPerYear);
+  if (n <= 2) {
+    return clamp(n * 52, 0, 104);
+  }
+  return clamp(n, 0, 104);
+}
+
+/** Accept yearly `weekendDays`, or legacy weekly `weekends` (≤2 → ×52). */
+function parseWeekendDaysPerYear(params: URLSearchParams): number {
+  const yearly = params.get('weekendDays');
+  if (yearly !== null && yearly !== '') {
+    return clamp(parseNumber(yearly, DEFAULTS.weekendDaysPerYear), 0, 104);
+  }
+
+  const legacy = params.get('weekends');
+  if (legacy === null || legacy === '') {
+    return DEFAULTS.weekendDaysPerYear;
+  }
+
+  return fromLegacyWeeklyWeekends(legacy);
+}
+
 export function defaultInputs(): CalculatorInputs {
   return { ...DEFAULTS };
 }
@@ -53,11 +76,7 @@ export function inputsFromSearchParams(
       0,
       5
     ),
-    weekendDaysPerWeek: clamp(
-      parseNumber(params.get('weekends'), DEFAULTS.weekendDaysPerWeek),
-      0,
-      2
-    ),
+    weekendDaysPerYear: parseWeekendDaysPerYear(params),
     leaveWeeksPerYear: clamp(
       parseNumber(params.get('leave'), DEFAULTS.leaveWeeksPerYear),
       0,
@@ -74,7 +93,7 @@ export function searchParamsFromInputs(
   params.set('fare', inputs.fareType);
   params.set('zone', inputs.zone);
   params.set('weekdays', String(inputs.weekdayDaysPerWeek));
-  params.set('weekends', String(inputs.weekendDaysPerWeek));
+  params.set('weekendDays', String(inputs.weekendDaysPerYear));
   params.set('leave', String(inputs.leaveWeeksPerYear));
   params.set('year2', inputs.includeSecondYear ? '1' : '0');
   if (inputs.fareType === 'youth') {

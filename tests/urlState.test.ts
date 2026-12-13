@@ -11,7 +11,7 @@ describe('urlState', () => {
       turning18: false,
       zone: '2' as const,
       weekdayDaysPerWeek: 3,
-      weekendDaysPerWeek: 1,
+      weekendDaysPerYear: 20,
       leaveWeeksPerYear: 6,
       includeSecondYear: false,
     };
@@ -19,9 +19,17 @@ describe('urlState', () => {
     expect(restored).toEqual(inputs);
   });
 
-  it('defaults year2 to on', () => {
+  it('defaults year2 to on and weekends to 26 per year', () => {
     const restored = inputsFromSearchParams(new URLSearchParams());
     expect(restored.includeSecondYear).toBe(true);
     expect(restored.fareType).toBe('full');
+    expect(restored.weekendDaysPerYear).toBe(26);
+  });
+
+  it('migrates legacy weekly weekends params', () => {
+    const restored = inputsFromSearchParams(
+      new URLSearchParams('weekends=0.5')
+    );
+    expect(restored.weekendDaysPerYear).toBe(26);
   });
 });

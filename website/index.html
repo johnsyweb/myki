@@ -152,18 +152,19 @@
             />
           </div>
           <div class="field-row">
-            <label for="weekends">Weekend travel days per week</label>
+            <label for="weekends">Weekend travel days per year</label>
             <input
               id="weekends"
-              name="weekends"
+              name="weekendDays"
               type="number"
               min="0"
-              max="2"
-              step="0.25"
-              inputmode="decimal"
+              max="104"
+              step="1"
+              inputmode="numeric"
             />
             <p class="hint">
-              Footy, shopping, gigs — e.g. 0.5 ≈ every other Saturday.
+              Footy, shopping, gigs — count the weekend days you expect to
+              travel (e.g. 26 ≈ every other Saturday).
             </p>
           </div>
           <div class="field-row">
@@ -178,7 +179,7 @@
               inputmode="numeric"
             />
             <p class="hint">
-              Reduces weekday commuting only; weekend days still count.
+              Reduces weekday commuting only; weekend days above still count.
             </p>
           </div>
           <div class="field-row">

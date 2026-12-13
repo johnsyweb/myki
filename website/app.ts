@@ -30,7 +30,7 @@ function readInputs(): CalculatorInputs {
     weekdayDaysPerWeek: Number(
       requireElement<HTMLInputElement>('#weekdays').value
     ),
-    weekendDaysPerWeek: Number(
+    weekendDaysPerYear: Number(
       requireElement<HTMLInputElement>('#weekends').value
     ),
     leaveWeeksPerYear: Number(requireElement<HTMLInputElement>('#leave').value),
@@ -46,7 +46,7 @@ function writeInputs(inputs: CalculatorInputs): void {
     inputs.weekdayDaysPerWeek
   );
   requireElement<HTMLInputElement>('#weekends').value = String(
-    inputs.weekendDaysPerWeek
+    inputs.weekendDaysPerYear
   );
   requireElement<HTMLInputElement>('#leave').value = String(
     inputs.leaveWeeksPerYear

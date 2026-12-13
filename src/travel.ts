@@ -1,6 +1,6 @@
 export type TravelPattern = {
   weekdayDaysPerWeek: number;
-  weekendDaysPerWeek: number;
+  weekendDaysPerYear: number;
   leaveWeeksPerYear: number;
 };
 
@@ -18,7 +18,7 @@ export function annualTravelDays(pattern: TravelPattern): AnnualTravelDays {
     WEEKS_PER_YEAR - pattern.leaveWeeksPerYear
   );
   const weekdays = pattern.weekdayDaysPerWeek * commutingWeeks;
-  const weekends = pattern.weekendDaysPerWeek * WEEKS_PER_YEAR;
+  const weekends = pattern.weekendDaysPerYear;
   return {
     weekdays,
     weekends,
