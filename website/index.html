@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myki 365-day Pass calculator | johnsy.com</title>
+    <meta
+      name="description"
+      content="Work out whether locking in a half-price 365-day myki Pass before 31 December 2026 is worth it for your commute, weekends, and fare type."
+    />
+    <meta
+      name="keywords"
+      content="myki, myki Pass, half-price, Victoria, Melbourne, 365-day Pass, public transport calculator"
+    />
+    <meta name="author" content="johnsy.com" />
+    <link rel="canonical" href="https://www.johnsy.com/myki/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.johnsy.com/myki/" />
+    <meta property="og:title" content="myki 365-day Pass calculator" />
+    <meta
+      property="og:description"
+      content="Is locking in a half-price 365-day myki Pass before New Year worth the commitment? Calculate savings for your travel pattern."
+    />
+    <meta
+      property="og:image"
+      content="https://www.johnsy.com/myki/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="myki 365-day Pass calculator showing a buy verdict and cost comparison"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "myki 365-day Pass calculator",
+        "url": "https://www.johnsy.com/myki/",
+        "description": "Work out whether locking in a half-price 365-day myki Pass before 31 December 2026 is worth it for your commute, weekends, and fare type.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en-AU",
+        "author": {
+          "@type": "Person",
+          "name": "Pete Johns",
+          "url": "https://www.johnsy.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "johnsy.com"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "AUD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "johnsy.com",
+            "item": "https://www.johnsy.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "myki",
+            "item": "https://www.johnsy.com/myki/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header id="header">
+      <div class="header-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="https://www.johnsy.com/">johnsy.com</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">myki</span>
+        </nav>
+        <h1>
+          <a href="https://www.johnsy.com/myki/"
+            >myki 365-day Pass calculator</a
+          >
+        </h1>
+        <p class="header-tagline">
+          Lock in half-price before New Year — or learn why you should not.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <p
+        id="deadline-banner"
+        class="deadline"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <form id="calculator" class="panel" novalidate>
+        <fieldset>
+          <legend>Your fare</legend>
+          <div class="field-row">
+            <label for="fare-type">Fare type</label>
+            <select id="fare-type" name="fare">
+              <option value="full">Full fare</option>
+              <option value="concession">Concession</option>
+              <option value="youth">Youth (under 18)</option>
+            </select>
+          </div>
+          <div class="field-row" id="turning18-row" hidden>
+            <label for="turning18">
+              <input type="checkbox" id="turning18" name="turning18" />
+              Turning 18 in the next year (need adult fares)
+            </label>
+          </div>
+          <div class="field-row">
+            <label for="zone">Zones</label>
+            <select id="zone" name="zone">
+              <option value="1+2">Zone 1+2</option>
+              <option value="2">Zone 2 only</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your travel</legend>
+          <div class="field-row">
+            <label for="weekdays">Weekday travel days per week</label>
+            <input
+              id="weekdays"
+              name="weekdays"
+              type="number"
+              min="0"
+              max="5"
+              step="0.5"
+              inputmode="decimal"
+            />
+          </div>
+          <div class="field-row">
+            <label for="weekends">Weekend travel days per week</label>
+            <input
+              id="weekends"
+              name="weekends"
+              type="number"
+              min="0"
+              max="2"
+              step="0.25"
+              inputmode="decimal"
+            />
+            <p class="hint">
+              Footy, shopping, gigs — e.g. 0.5 ≈ every other Saturday.
+            </p>
+          </div>
+          <div class="field-row">
+            <label for="leave">Leave weeks per year</label>
+            <input
+              id="leave"
+              name="leave"
+              type="number"
+              min="0"
+              max="52"
+              step="1"
+              inputmode="numeric"
+            />
+            <p class="hint">
+              Reduces weekday commuting only; weekend days still count.
+            </p>
+          </div>
+          <div class="field-row">
+            <label for="year2">
+              <input type="checkbox" id="year2" name="year2" checked />
+              Also model a second Pass for year 2
+            </label>
+            <p class="hint">
+              One card holds two Passes; the second must activate within 12
+              months of purchase — often easiest on a second card.
+            </p>
+          </div>
+        </fieldset>
+      </form>
+
+      <section
+        id="verdict"
+        class="verdict panel"
+        aria-live="polite"
+        aria-atomic="true"
+      ></section>
+
+      <section id="comparison" class="panel" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Cost comparison</h2>
+        <div id="comparison-body"></div>
+      </section>
+
+      <section class="panel sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources and next steps</h2>
+        <ul>
+          <li>
+            <a
+              href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
+              rel="noopener noreferrer"
+              >myki Money and myki Pass</a
+            >
+            — Pass rules, 325 paid days, activation within 12 months
+          </li>
+          <li>
+            <a
+              href="https://transport.vic.gov.au/tickets-and-payments/fares/metropolitan-train-tram-and-bus-fares"
+              rel="noopener noreferrer"
+              >Metropolitan fares</a
+            >
+            — live fare tables
+          </li>
+          <li>
+            <a
+              href="https://www.vic.gov.au/victorian-public-transport-fares-and-ticketing-manual"
+              rel="noopener noreferrer"
+              >Victorian Fares and Ticketing Conditions</a
+            >
+            — Schedule 1A half-price window
+          </li>
+          <li>
+            <a
+              href="https://www.youthcentral.vic.gov.au/driving-and-public-transport/getting-youth-myki-card"
+              rel="noopener noreferrer"
+              >Youth myki</a
+            >
+            — free travel for ages 5–17 ($5 card)
+          </li>
+          <li>
+            <a
+              href="https://www.ptv.vic.gov.au/tickets/myki/buy-a-myki-and-top-up/myki-pass"
+              rel="noopener noreferrer"
+              >Buy a myki Pass</a
+            >
+            — how to top up
+          </li>
+        </ul>
+        <p class="disclaimer">
+          Not official advice. Fares and conditions change; check Transport
+          Victoria before you buy. This tool models Zone 1+2 and Zone 2
+          metropolitan daily caps only.
+        </p>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="footer-inner">
+        <p>
+          Copyright &copy; 2000-<span id="current-year"></span>
+          <a rel="author" href="https://www.johnsy.com/about/"
+            ><em><abbr title="Peter Alexander Johns">paj</abbr></em></a
+          >
+          All rights (and some wrongs) reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="app.ts"></script>
+    <script>
+      document.getElementById('current-year').textContent =
+        new Date().getFullYear();
+    </script>
+  </body>
+</html>
