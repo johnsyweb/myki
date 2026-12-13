@@ -9,4 +9,7 @@ lighthouse-report.json
 .env
 .vscode/
 .idea/
+pnpm-lock.yaml
 pnpm-workspace.yaml
+yarn.lock
+package-lock.json

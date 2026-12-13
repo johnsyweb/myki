@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches:
-      - "**"
+      - '**'
   workflow_dispatch:
 
 permissions:
@@ -24,25 +24,26 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
       - name: Setup mise
-        uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151
+        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
         with:
+          install: true
           cache: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: ./script/ci-install
 
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+        run: aube exec playwright install --with-deps chromium
 
       - name: Build
-        run: pnpm run build
+        run: aube run build
 
       - name: Cache dist
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: website/dist
-          key: build-${{ hashFiles('**/pnpm-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
+          key: build-${{ hashFiles('**/aube-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
 
   lint-test:
     runs-on: ubuntu-latest
@@ -52,38 +53,42 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
       - name: Setup mise
-        uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151
+        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
         with:
+          install: true
           cache: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: ./script/ci-install
 
       - name: Restore dist cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         id: dist-cache
         with:
           path: website/dist
-          key: build-${{ hashFiles('**/pnpm-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
+          key: build-${{ hashFiles('**/aube-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
 
       - name: Build if cache miss
         if: steps.dist-cache.outputs.cache-hit != 'true'
         run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm run build
+          aube exec playwright install --with-deps chromium
+          aube run build
+
+      - name: Audit
+        run: ./script/audit
 
       - name: Format check
-        run: pnpm run format:check
+        run: aube run format:check
 
       - name: Lint
-        run: pnpm run lint
+        run: aube run lint
 
       - name: Type check
-        run: pnpm run type-check
+        run: aube run type-check
 
       - name: Run tests
-        run: pnpm test
+        run: aube test
 
   lighthouse:
     runs-on: ubuntu-latest
@@ -93,34 +98,35 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
       - name: Setup mise
-        uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151
+        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
         with:
+          install: true
           cache: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: ./script/ci-install
 
       - name: Restore dist cache
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         id: dist-cache
         with:
           path: website/dist
-          key: build-${{ hashFiles('**/pnpm-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
+          key: build-${{ hashFiles('**/aube-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
 
       - name: Build if cache miss
         if: steps.dist-cache.outputs.cache-hit != 'true'
         run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm run build
+          aube exec playwright install --with-deps chromium
+          aube run build
         env:
           BASE_URL: /${{ github.event.repository.name }}/
 
       - name: Install Chromium for Lighthouse
-        run: pnpm exec playwright install --with-deps chromium
+        run: aube exec playwright install --with-deps chromium
 
       - name: Run Lighthouse
-        run: pnpm run lighthouse
+        run: aube run lighthouse
         env:
           BASE_URL: /${{ github.event.repository.name }}/
 
@@ -133,20 +139,21 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
 
       - name: Setup mise
-        uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151
+        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
         with:
+          install: true
           cache: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: ./script/ci-install
 
       - name: Build
         env:
           BASE_URL: /${{ github.event.repository.name }}/
         run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm run build
+          aube exec playwright install --with-deps chromium
+          aube run build
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d

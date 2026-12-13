@@ -20,21 +20,24 @@ and fare type.
 
 ## Development
 
+Uses [aube](https://aube.sh) (paranoid mode) via mise.
+
 ```bash
-pnpm install
-pnpm exec playwright install chromium
-pnpm test
-pnpm run dev
+mise install
+./script/ci-install
+aube exec playwright install chromium   # once, for icon/OG generation
+aube test
+aube dev
 ```
 
-Quality gates (also via `pnpm run precommit`):
+Quality gates (also via `aube run precommit` or `./script/cibuild`):
 
 ```bash
-pnpm run format
-pnpm run lint
-pnpm run type-check
-pnpm test
-pnpm run build
+aube run format
+aube run lint
+aube run type-check
+aube test
+aube run build
 ```
 
 ## Notes
