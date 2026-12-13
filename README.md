@@ -1,26 +1,35 @@
-# myki 365-day Pass calculator
+# myki
 
-Work out whether locking in a half-price 365-day myki Pass before
-**31 December 2026** is worth the commitment for your commute, weekend trips,
-and fare type.
+Calculator for whether locking in a half-price 365-day myki Pass before New Year is worth it.
+
+[![CI/CD](https://github.com/johnsyweb/myki/actions/workflows/cicd.yml/badge.svg)](https://github.com/johnsyweb/myki/actions/workflows/cicd.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Victorian temporary half-price fares end around New Year 2027. A 365-day Pass bought while half-price still applies locks in the Pass purchase price — useful for regular Zone 1+2 or Zone 2 travellers, and a trap for Youth myki holders who already travel free. This tool compares that Pass with full myki Money and a full-price Pass, including weekend trips and an optional second year.
 
 **Live:** [www.johnsy.com/myki/](https://www.johnsy.com/myki/)
 
-## Features
+## Getting started
 
-- Full fare, concession, and Youth (under 18) paths
-- Zone 1+2 or Zone 2 only
-- Weekday + weekend travel days, leave weeks
-- Blunt buy / skip verdict with break-even days
-- Compares half-price Pass vs full 2027 myki Money vs full-price Pass
-- Optional two-year / second Pass model
-- Deadline banner that flips after half-price ends
-- Shareable URL state
-- Official Transport Victoria / Youth myki links
+Open the live calculator and enter your fare type, zones, weekday days per week, weekend days per year, and leave weeks. The verdict updates as you type; the URL is shareable.
 
-## Development
+Not official advice — confirm live fares on Transport Victoria before you buy.
 
-Uses [aube](https://aube.sh) (paranoid mode) via mise.
+## Help
+
+[GitHub Issues](https://github.com/johnsyweb/myki/issues) for bugs and ideas. Fare rules: [Transport Victoria](https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass).
+
+## Maintainers
+
+[johnsyweb](https://github.com/johnsyweb) (Pete Johns).
+
+## Development status
+
+Maintained. Version `1.0.0` in `package.json`. Aimed at the December 2026 half-price lock-in window; the UI flips to full-fare maths after the deadline.
+
+## Local development
+
+Uses [aube](https://aube.sh) (paranoid mode) and [mise](https://mise.jdx.dev/). Dependency updates are owned by [Renovate](https://github.com/apps/renovate) via [`johnsyweb/renovate-config`](https://github.com/johnsyweb/renovate-config); lockfiles regenerate with the `aube-lock` workflow on `renovate/**` branches. Fleet membership is listed in [`johnsyweb/github-infra`](https://github.com/johnsyweb/github-infra).
 
 ```bash
 mise install
@@ -30,7 +39,7 @@ aube test
 aube dev
 ```
 
-Quality gates (also via `aube run precommit` or `./script/cibuild`):
+Quality gates (also `./script/cibuild`):
 
 ```bash
 aube run format
@@ -40,8 +49,16 @@ aube test
 aube run build
 ```
 
-## Notes
+Within-range dependency bumps locally: `aube outdated` then `aube update`.
 
-Not official advice. Fare figures follow Transport Victoria Schedule 1 /
-Schedule 1A metropolitan tables as verified in December 2026. Always confirm
-live fares before buying.
+## Contributing
+
+Prefer [Conventional Commits](https://www.conventionalcommits.org/). Open a PR against `main`; CI must pass `build` and `lint-test` (Lighthouse is advisory).
+
+## Releasing
+
+Push to `main`. GitHub Actions builds with `BASE_URL=/myki/`, deploys to GitHub Pages, and serves at [www.johnsy.com/myki/](https://www.johnsy.com/myki/). No separate version tag is required for site updates.
+
+## License
+
+[MIT](LICENSE).
