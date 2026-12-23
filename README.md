@@ -47,7 +47,10 @@ aube run lint
 aube run type-check
 aube test
 aube run build
+./script/todos   # needs Docker and full git history
 ```
+
+[glyptodont](https://github.com/johnsyweb/glyptodont) fails the build when a TODO is more than 7 days old. Any temporary, hardcoded exclusion (such as `minimumReleaseAgeExclude` in `aube-workspace.yaml`) must carry a `TODO` comment saying when to remove it, so it cannot outlive its purpose.
 
 Within-range dependency bumps locally: `aube outdated` then `aube update`.
 

@@ -51,6 +51,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          # glyptodont dates TODOs with git blame, which needs full history.
+          fetch-depth: 0
 
       - name: Setup mise
         uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
@@ -77,6 +80,9 @@ jobs:
 
       - name: Audit
         run: ./script/audit
+
+      - name: Check overdue TODOs
+        run: ./script/todos
 
       - name: Format check
         run: aube run format:check
