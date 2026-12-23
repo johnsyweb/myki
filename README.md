@@ -64,6 +64,16 @@ Prefer [Conventional Commits](https://www.conventionalcommits.org/). Open a PR a
 
 Push to `main`. GitHub Actions builds with `BASE_URL=/myki/`, deploys to GitHub Pages, and serves at [www.johnsy.com/myki/](https://www.johnsy.com/myki/). No separate version tag is required for site updates.
 
+### Header, navigation and footer
+
+The page shares [johnsy.com's site chrome](https://github.com/johnsyweb/johnsyweb.github.io#site-chrome-for-other-sites). `aube run build` and `aube run dev` first run `script/site-chrome`, which fetches the fragments into `website/partials/` (so both need network access), and [vite-plugin-handlebars](https://github.com/alexlafroscia/vite-plugin-handlebars) includes them in `website/index.html`. The build fails if a fragment cannot be fetched or the chrome is missing from the output, so the previous deployment stays live.
+
+A change on johnsy.com appears here at the next deployment. To redeploy without a code change:
+
+```bash
+gh workflow run cicd.yml --ref main
+```
+
 ## License
 
 [MIT](LICENSE).

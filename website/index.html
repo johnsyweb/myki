@@ -36,6 +36,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/style.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/colors-light.min.css"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="stylesheet"
+      href="https://www.johnsy.com/assets/css/colors-dark.min.css"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="stylesheet" href="style.css" />
     <script type="application/ld+json">
       {
@@ -85,6 +99,7 @@
     </script>
   </head>
   <body>
+    <a href="#content" class="skip-link">Skip to main content</a>
     <header id="header">
       <div class="header-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -92,342 +107,335 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page">myki</span>
         </nav>
-        <h1>
-          <a href="https://www.johnsy.com/myki/"
-            >myki 365-day Pass calculator</a
-          >
-        </h1>
-        <p class="header-tagline">
-          Lock in half-price before New Year — or learn why you should not.
-        </p>
+        {{> site-header}}
       </div>
     </header>
 
-    <main class="container">
-      <p
-        id="deadline-banner"
-        class="deadline"
-        role="status"
-        aria-live="polite"
-      ></p>
+    <div id="page">
+      <div id="sidebar">{{> site-nav}}</div>
 
-      <form
-        id="calculator"
-        class="panel"
-        novalidate
-        autocomplete="off"
-        data-1p-ignore
-        data-lpignore="true"
-        data-bwignore
-        data-form-type="other"
-      >
-        <fieldset>
-          <legend>Your fare</legend>
-          <div class="field-row">
-            <label for="fare-type">Fare type</label>
-            <select
-              id="fare-type"
-              name="fare"
-              autocomplete="off"
-              data-1p-ignore
-              data-lpignore="true"
-              data-bwignore
-            >
-              <option value="full">Full fare</option>
-              <option value="concession">Concession</option>
-              <option value="youth">Youth (under 18)</option>
-            </select>
-          </div>
-          <div class="field-row" id="turning18-row" hidden>
-            <label for="turning18">
+      <main id="content" role="main">
+        <h1>myki 365-day Pass calculator</h1>
+        <p>Lock in half-price before New Year — or learn why you should not.</p>
+
+        <p
+          id="deadline-banner"
+          class="deadline"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <form
+          id="calculator"
+          class="panel"
+          novalidate
+          autocomplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-form-type="other"
+        >
+          <fieldset>
+            <legend>Your fare</legend>
+            <div class="field-row">
+              <label for="fare-type">Fare type</label>
+              <select
+                id="fare-type"
+                name="fare"
+                autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+              >
+                <option value="full">Full fare</option>
+                <option value="concession">Concession</option>
+                <option value="youth">Youth (under 18)</option>
+              </select>
+            </div>
+            <div class="field-row" id="turning18-row" hidden>
+              <label for="turning18">
+                <input
+                  type="checkbox"
+                  id="turning18"
+                  name="turning18"
+                  autocomplete="off"
+                  data-1p-ignore
+                  data-lpignore="true"
+                  data-bwignore
+                />
+                Turning 18 in the next year (need adult fares)
+              </label>
+            </div>
+            <div class="field-row">
+              <label for="zone">Zones</label>
+              <select
+                id="zone"
+                name="zone"
+                autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+              >
+                <option value="1+2">Zone 1+2</option>
+                <option value="2">Zone 2 only</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your travel</legend>
+            <div class="field-row">
+              <label for="weekdays">Weekday travel days per week</label>
               <input
-                type="checkbox"
-                id="turning18"
-                name="turning18"
+                id="weekdays"
+                name="weekdays"
+                type="number"
+                min="0"
+                max="5"
+                step="0.5"
+                inputmode="decimal"
                 autocomplete="off"
                 data-1p-ignore
                 data-lpignore="true"
                 data-bwignore
               />
-              Turning 18 in the next year (need adult fares)
-            </label>
-          </div>
-          <div class="field-row">
-            <label for="zone">Zones</label>
-            <select
-              id="zone"
-              name="zone"
-              autocomplete="off"
-              data-1p-ignore
-              data-lpignore="true"
-              data-bwignore
-            >
-              <option value="1+2">Zone 1+2</option>
-              <option value="2">Zone 2 only</option>
-            </select>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Your travel</legend>
-          <div class="field-row">
-            <label for="weekdays">Weekday travel days per week</label>
-            <input
-              id="weekdays"
-              name="weekdays"
-              type="number"
-              min="0"
-              max="5"
-              step="0.5"
-              inputmode="decimal"
-              autocomplete="off"
-              data-1p-ignore
-              data-lpignore="true"
-              data-bwignore
-            />
-          </div>
-          <div class="field-row">
-            <label for="weekends">Weekend travel days per year</label>
-            <input
-              id="weekends"
-              name="weekendDays"
-              type="number"
-              min="0"
-              max="104"
-              step="1"
-              inputmode="numeric"
-              autocomplete="off"
-              data-1p-ignore
-              data-lpignore="true"
-              data-bwignore
-            />
-            <p class="hint">
-              Footy, shopping, gigs — count the weekend days you expect to
-              travel (e.g. 26 ≈ every other Saturday).
-            </p>
-          </div>
-          <div class="field-row">
-            <label for="leave">Leave weeks per year</label>
-            <input
-              id="leave"
-              name="leave"
-              type="number"
-              min="0"
-              max="52"
-              step="1"
-              inputmode="numeric"
-              autocomplete="off"
-              data-1p-ignore
-              data-lpignore="true"
-              data-bwignore
-            />
-            <p class="hint">
-              Reduces weekday commuting only; weekend days above still count.
-            </p>
-          </div>
-          <div class="field-row">
-            <label for="year2">
+            </div>
+            <div class="field-row">
+              <label for="weekends">Weekend travel days per year</label>
               <input
-                type="checkbox"
-                id="year2"
-                name="year2"
-                checked
+                id="weekends"
+                name="weekendDays"
+                type="number"
+                min="0"
+                max="104"
+                step="1"
+                inputmode="numeric"
                 autocomplete="off"
                 data-1p-ignore
                 data-lpignore="true"
                 data-bwignore
               />
-              Also model a second Pass for year 2
-            </label>
-            <p class="hint">
-              One myki can record two Passes, but only one can be active. The
-              second waits until the first expires, and still must be activated
-              within 12 months of its own purchase.
-            </p>
-          </div>
-        </fieldset>
-      </form>
+              <p class="hint">
+                Footy, shopping, gigs — count the weekend days you expect to
+                travel (e.g. 26 ≈ every other Saturday).
+              </p>
+            </div>
+            <div class="field-row">
+              <label for="leave">Leave weeks per year</label>
+              <input
+                id="leave"
+                name="leave"
+                type="number"
+                min="0"
+                max="52"
+                step="1"
+                inputmode="numeric"
+                autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+              />
+              <p class="hint">
+                Reduces weekday commuting only; weekend days above still count.
+              </p>
+            </div>
+            <div class="field-row">
+              <label for="year2">
+                <input
+                  type="checkbox"
+                  id="year2"
+                  name="year2"
+                  checked
+                  autocomplete="off"
+                  data-1p-ignore
+                  data-lpignore="true"
+                  data-bwignore
+                />
+                Also model a second Pass for year 2
+              </label>
+              <p class="hint">
+                One myki can record two Passes, but only one can be active. The
+                second waits until the first expires, and still must be
+                activated within 12 months of its own purchase.
+              </p>
+            </div>
+          </fieldset>
+        </form>
 
-      <section
-        id="verdict"
-        class="verdict panel"
-        aria-live="polite"
-        aria-atomic="true"
-      ></section>
+        <section
+          id="verdict"
+          class="verdict panel"
+          aria-live="polite"
+          aria-atomic="true"
+        ></section>
 
-      <section class="panel notes" aria-labelledby="how-to-read-title">
-        <h2 id="how-to-read-title">How to read this</h2>
-        <ul>
-          <li>
-            <strong>Lock-in means the Pass price</strong> you pay today — not
-            half-price myki Money forever. When temporary half-price ends, Money
-            fares go back to full rates; a Pass you already bought keeps the
-            purchase-date Pass tariff.
-          </li>
-          <li>
-            <strong>A Pass runs on consecutive days</strong> from the day it is
-            activated, including leave and work-from-home days (<a
-              href="https://www.vic.gov.au/victorian-public-transport-fares-and-ticketing-manual"
-              rel="noopener noreferrer"
-              >Conditions cl 4.81</a
-            >). The travel days you enter are for comparing against myki Money,
-            not how a Pass burns time.
-          </li>
-          <li>
-            <strong>Assumptions:</strong> each travel day is costed at the
-            weekday or weekend <em>daily cap</em> (not 2-hour fares); metro Zone
-            1+2 or Zone 2 only; no Early Bird, Free Tram Zone-only trips, or
-            out-of-zone top-ups.
-          </li>
-        </ul>
-      </section>
+        <section class="panel notes" aria-labelledby="how-to-read-title">
+          <h2 id="how-to-read-title">How to read this</h2>
+          <ul>
+            <li>
+              <strong>Lock-in means the Pass price</strong> you pay today — not
+              half-price myki Money forever. When temporary half-price ends,
+              Money fares go back to full rates; a Pass you already bought keeps
+              the purchase-date Pass tariff.
+            </li>
+            <li>
+              <strong>A Pass runs on consecutive days</strong> from the day it
+              is activated, including leave and work-from-home days (<a
+                href="https://www.vic.gov.au/victorian-public-transport-fares-and-ticketing-manual"
+                rel="noopener noreferrer"
+                >Conditions cl 4.81</a
+              >). The travel days you enter are for comparing against myki
+              Money, not how a Pass burns time.
+            </li>
+            <li>
+              <strong>Assumptions:</strong> each travel day is costed at the
+              weekday or weekend <em>daily cap</em> (not 2-hour fares); metro
+              Zone 1+2 or Zone 2 only; no Early Bird, Free Tram Zone-only trips,
+              or out-of-zone top-ups.
+            </li>
+          </ul>
+        </section>
 
-      <section id="comparison" class="panel" aria-labelledby="comparison-title">
-        <h2 id="comparison-title">Cost comparison</h2>
-        <div id="comparison-body"></div>
-      </section>
+        <section
+          id="comparison"
+          class="panel"
+          aria-labelledby="comparison-title"
+        >
+          <h2 id="comparison-title">Cost comparison</h2>
+          <div id="comparison-body"></div>
+        </section>
 
-      <section class="panel sources" aria-labelledby="sources-title">
-        <h2 id="sources-title">Sources and next steps</h2>
-        <ul>
-          <li>
-            <a
-              href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
-              rel="noopener noreferrer"
-              >myki Money and myki Pass</a
-            >
-            — activation on first tap, 3am expiry, two Passes on one card, 12
-            month activation window, 325 paid days
-          </li>
-          <li>
-            <a
-              href="https://transport.vic.gov.au/tickets-and-payments/fares/metropolitan-train-tram-and-bus-fares"
-              rel="noopener noreferrer"
-              >Metropolitan fares</a
-            >
-            — live fare tables
-          </li>
-          <li>
-            <a
-              href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
-              rel="noopener noreferrer"
-              >Victorian Fares and Ticketing Conditions</a
-            >
-            (effective 13 October 2026) — clauses 4.80–4.85 and 11.102; Schedule
-            1A half-price window
-          </li>
-          <li>
-            <a
-              href="https://www.youthcentral.vic.gov.au/driving-and-public-transport/getting-youth-myki-card"
-              rel="noopener noreferrer"
-              >Youth myki</a
-            >
-            — free travel for ages 5–17 ($5 card)
-          </li>
-        </ul>
+        <section class="panel sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources and next steps</h2>
+          <ul>
+            <li>
+              <a
+                href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
+                rel="noopener noreferrer"
+                >myki Money and myki Pass</a
+              >
+              — activation on first tap, 3am expiry, two Passes on one card, 12
+              month activation window, 325 paid days
+            </li>
+            <li>
+              <a
+                href="https://transport.vic.gov.au/tickets-and-payments/fares/metropolitan-train-tram-and-bus-fares"
+                rel="noopener noreferrer"
+                >Metropolitan fares</a
+              >
+              — live fare tables
+            </li>
+            <li>
+              <a
+                href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
+                rel="noopener noreferrer"
+                >Victorian Fares and Ticketing Conditions</a
+              >
+              (effective 13 October 2026) — clauses 4.80–4.85 and 11.102;
+              Schedule 1A half-price window
+            </li>
+            <li>
+              <a
+                href="https://www.youthcentral.vic.gov.au/driving-and-public-transport/getting-youth-myki-card"
+                rel="noopener noreferrer"
+                >Youth myki</a
+              >
+              — free travel for ages 5–17 ($5 card)
+            </li>
+          </ul>
 
-        <h3 id="before-you-buy-title">Before you buy</h3>
-        <ul>
-          <li>
-            <strong>Activate within 12 months of purchase</strong>, or the Pass
-            expires. It activates the first time you tap on in a zone the Pass
-            covers.
-            <a
-              href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
-              rel="noopener noreferrer"
-              >Conditions cls 4.80 and 4.83</a
-            >;
-            <a
-              href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
-              rel="noopener noreferrer"
-              >Transport Victoria</a
-            >.
-          </li>
-          <li>
-            <strong>Expiry after activation:</strong> a Pass is valid for its
-            consecutive days starting on the activation day. A public transport
-            day runs from 3.00&nbsp;am to the following 3.00&nbsp;am, and
-            Transport Victoria states that a Pass expires at 3am on the morning
-            after its last day.
-            <a
-              href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
-              rel="noopener noreferrer"
-              >Conditions cls 4.81 and 11.102</a
-            >;
-            <a
-              href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
-              rel="noopener noreferrer"
-              >Transport Victoria</a
-            >.
-          </li>
-          <li>
-            <strong>Stacking on the same card:</strong> one myki can record two
-            Passes, but only one can be active. Buy the next Pass before the
-            current one expires; the second activates on the next covered-zone
-            tap after the first expires. Each Pass still has its own 12-month
-            activation deadline from purchase, so a second 365-day Pass bought
-            while the first is unused can expire before it is allowed to start.
-            <a
-              href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
-              rel="noopener noreferrer"
-              >Conditions cls 4.83 and 4.85</a
-            >;
-            <a
-              href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
-              rel="noopener noreferrer"
-              >Transport Victoria</a
-            >.
-          </li>
-          <li>
-            <strong>Buying two?</strong> Activate the first, then buy the second
-            as late as you safely can (by 31 December 2026 for half price). The
-            days between those two steps are roughly how long you will have to
-            tap on and start the second after the first expires. Set a reminder.
-            <a
-              href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
-              rel="noopener noreferrer"
-              >Conditions cls 4.81, 4.83 and 4.85</a
-            >.
-          </li>
-          <li>
-            You are paying a large amount upfront; refunds have conditions, and
-            expired unused Passes are hard to recover.
-          </li>
-          <li>
-            A Pass will not work if your myki Money balance is
-            <strong>negative</strong>.
-          </li>
-          <li>
-            Contactless bank cards cannot hold a myki Pass; Mobile myki has its
-            own limits.
-          </li>
-        </ul>
+          <h3 id="before-you-buy-title">Before you buy</h3>
+          <ul>
+            <li>
+              <strong>Activate within 12 months of purchase</strong>, or the
+              Pass expires. It activates the first time you tap on in a zone the
+              Pass covers.
+              <a
+                href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
+                rel="noopener noreferrer"
+                >Conditions cls 4.80 and 4.83</a
+              >;
+              <a
+                href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
+                rel="noopener noreferrer"
+                >Transport Victoria</a
+              >.
+            </li>
+            <li>
+              <strong>Expiry after activation:</strong> a Pass is valid for its
+              consecutive days starting on the activation day. A public
+              transport day runs from 3.00&nbsp;am to the following
+              3.00&nbsp;am, and Transport Victoria states that a Pass expires at
+              3am on the morning after its last day.
+              <a
+                href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
+                rel="noopener noreferrer"
+                >Conditions cls 4.81 and 11.102</a
+              >;
+              <a
+                href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
+                rel="noopener noreferrer"
+                >Transport Victoria</a
+              >.
+            </li>
+            <li>
+              <strong>Stacking on the same card:</strong> one myki can record
+              two Passes, but only one can be active. Buy the next Pass before
+              the current one expires; the second activates on the next
+              covered-zone tap after the first expires. Each Pass still has its
+              own 12-month activation deadline from purchase, so a second
+              365-day Pass bought while the first is unused can expire before it
+              is allowed to start.
+              <a
+                href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
+                rel="noopener noreferrer"
+                >Conditions cls 4.83 and 4.85</a
+              >;
+              <a
+                href="https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass"
+                rel="noopener noreferrer"
+                >Transport Victoria</a
+              >.
+            </li>
+            <li>
+              <strong>Buying two?</strong> Activate the first, then buy the
+              second as late as you safely can (by 31 December 2026 for half
+              price). The days between those two steps are roughly how long you
+              will have to tap on and start the second after the first expires.
+              Set a reminder.
+              <a
+                href="https://www.vic.gov.au/sites/default/files/2026-10/Victorian-Fares-and-Ticketing-Conditions-for-13.10.2026.docx"
+                rel="noopener noreferrer"
+                >Conditions cls 4.81, 4.83 and 4.85</a
+              >.
+            </li>
+            <li>
+              You are paying a large amount upfront; refunds have conditions,
+              and expired unused Passes are hard to recover.
+            </li>
+            <li>
+              A Pass will not work if your myki Money balance is
+              <strong>negative</strong>.
+            </li>
+            <li>
+              Contactless bank cards cannot hold a myki Pass; Mobile myki has
+              its own limits.
+            </li>
+          </ul>
 
-        <p class="disclaimer">
-          Independent calculator — not affiliated with PTV, Transport Victoria,
-          or the Victorian Government, and not official advice. Fare figures are
-          as at December 2026 (Schedule 1 / Schedule 1A metropolitan tables).
-          Confirm live fares and conditions before you buy.
-        </p>
-      </section>
-    </main>
+          <p class="disclaimer">
+            Independent calculator — not affiliated with PTV, Transport
+            Victoria, or the Victorian Government, and not official advice. Fare
+            figures are as at December 2026 (Schedule 1 / Schedule 1A
+            metropolitan tables). Confirm live fares and conditions before you
+            buy.
+          </p>
+        </section>
+      </main>
+    </div>
 
-    <footer id="footer">
-      <div class="footer-inner">
-        <p>
-          Copyright &copy; 2000-<span id="current-year"></span>
-          <a rel="author" href="https://www.johnsy.com/about/"
-            ><em><abbr title="Peter Alexander Johns">paj</abbr></em></a
-          >
-          All rights (and some wrongs) reserved.
-        </p>
-      </div>
-    </footer>
+    {{> site-footer}}
 
     <script type="module" src="app.ts"></script>
-    <script>
-      document.getElementById('current-year').textContent =
-        new Date().getFullYear();
-    </script>
   </body>
 </html>
