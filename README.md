@@ -31,7 +31,7 @@ Maintained. Version `1.0.0` in `package.json`. Aimed at the December 2026 half-p
 
 ## Local development
 
-Uses [aube](https://aube.sh) (paranoid mode) and [mise](https://mise.jdx.dev/). Dependency updates are owned by [Renovate](https://github.com/apps/renovate) via [`johnsyweb/renovate-config`](https://github.com/johnsyweb/renovate-config); lockfiles regenerate with the `aube-lock` workflow on `renovate/**` branches. Fleet membership is listed in [`johnsyweb/github-infra`](https://github.com/johnsyweb/github-infra). The branch ruleset requires `renovate-verify`, `build` and `lint-test`; `aube-lock` publishes those names (and `lighthouse`) on the regenerated commit so it can merge without a re-run of CI.
+Uses [aube](https://aube.sh) (paranoid mode) and [mise](https://mise.jdx.dev/). Dependency updates are owned by [Renovate](https://github.com/apps/renovate) via [`johnsyweb/renovate-config`](https://github.com/johnsyweb/renovate-config); lockfiles regenerate with the `aube-lock` workflow on `renovate/**` branches. Type checking uses TypeScript 7 (`@typescript/native`); the `typescript` package stays on the 6.x API, which `typescript-eslint` requires. Fleet membership is listed in [`johnsyweb/github-infra`](https://github.com/johnsyweb/github-infra). The branch ruleset requires `renovate-verify`, `build` and `lint-test`; `aube-lock` publishes those names (and `lighthouse`) on the regenerated commit so it can merge without a re-run of CI.
 
 ```bash
 mise install
