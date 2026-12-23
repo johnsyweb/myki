@@ -1,4 +1,4 @@
-/** Schedule 1 (full) and Schedule 1A (half-price) metropolitan myki fares. */
+/** Schedule 1 from 2 January 2027 (full) and Schedule 1A (half-price) metropolitan myki fares. */
 
 export type Zone = '1+2' | '2';
 export type FareType = 'full' | 'concession' | 'youth';
@@ -22,31 +22,31 @@ export type FareSchedule = {
   '2': { full: FareBand; concession: FareBand };
 };
 
-/** Full Schedule 1 rates (after temporary half-price ends). */
+/** Schedule 1 rates from 2 January 2027 (Gazette S 762, Amending Conditions No. 11/2026). */
 export const FULL_FARES: FareSchedule = {
   '1+2': {
     full: {
-      money: { weekday: 11.4, weekend: 8.0 },
-      pass: { perDay: 6.84 },
+      money: { weekday: 11.6, weekend: 8.4 },
+      pass: { perDay: 6.96 },
     },
     concession: {
-      money: { weekday: 5.7, weekend: 4.0 },
-      pass: { perDay: 3.42 },
+      money: { weekday: 5.8, weekend: 4.2 },
+      pass: { perDay: 3.48 },
     },
   },
   '2': {
     full: {
-      money: { weekday: 7.2, weekend: 7.2 },
-      pass: { perDay: 4.32 },
+      money: { weekday: 7.4, weekend: 7.4 },
+      pass: { perDay: 4.44 },
     },
     concession: {
-      money: { weekday: 3.6, weekend: 3.6 },
-      pass: { perDay: 2.16 },
+      money: { weekday: 3.7, weekend: 3.7 },
+      pass: { perDay: 2.22 },
     },
   },
 };
 
-/** Schedule 1A — 50% of Schedule 1 (1 Jun 2026 – 1 Jan 2027 inclusive). */
+/** Schedule 1A — 50% of the 2026 Schedule 1 rates (1 Jun 2026 – 1 Jan 2027 inclusive). */
 export const HALF_FARES: FareSchedule = {
   '1+2': {
     full: {

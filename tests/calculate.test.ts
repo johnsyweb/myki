@@ -17,7 +17,7 @@ describe('calculate', () => {
     const result = calculate(officeCommuter);
     expect(result.verdict).toBe('buy');
     expect(result.year1.halfPass).toBe(1111.5);
-    expect(result.year1.fullPass).toBe(2223);
+    expect(result.year1.fullPass).toBe(2262);
     expect(result.year1.vsFullMoneySaving).toBeGreaterThan(0);
     expect(result.year2).not.toBeNull();
   });
