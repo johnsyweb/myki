@@ -1,64 +1,7 @@
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  src: url('https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Regular.woff2')
-    format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  src: url('https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Bold.woff2')
-    format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible Mono';
-  src: url('https://www.johnsy.com/assets/fonts/Atkinson-Hyperlegible-Mono-Regular.woff2')
-    format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: optional;
-}
-
-*,
-*::before,
-*::after {
+#content *,
+#content *::before,
+#content *::after {
   box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #fafafa;
-  color: #212121;
-}
-
-body {
-  font-family: 'Atkinson Hyperlegible', Arial, Verdana, serif;
-  font-size: 15px;
-  line-height: 1.7;
-  font-size-adjust: 0.52;
-  min-height: 100vh;
-}
-
-a,
-a:active,
-a:visited {
-  color: #1565c0;
-  text-decoration: none;
-  border-bottom: 1px solid #bbdefb;
-  padding-bottom: 2px;
-}
-
-a:hover {
-  background-color: #e3f2fd;
-  color: #0d47a1;
 }
 
 a:focus-visible,
@@ -69,94 +12,9 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-p {
-  margin: 0 0 15px;
-}
-
-h1,
-h2,
-h3 {
-  color: #1565c0;
-  font-weight: 700;
-}
-
-#header {
-  background-color: #1565c0;
-  color: #fafafa;
-  margin-bottom: 30px;
-}
-
-.header-inner,
-.footer-inner,
-.container {
-  max-width: 65ch;
-  width: 100%;
-  margin: 0 auto;
-  padding-left: 10px;
-  padding-right: 10px;
-}
-
-.header-inner {
-  padding-top: 1rem;
-  padding-bottom: 1.25rem;
-}
-
-#header .breadcrumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  margin: 0 0 0.75rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: 999px;
-  width: fit-content;
-  background-color: rgba(0, 0, 0, 0.25);
-  color: #fafafa;
-}
-
-#header .breadcrumbs a {
-  color: #fafafa;
-  border: none;
-}
-
-#header .breadcrumbs a:hover {
-  background-color: transparent;
-  color: #fafafa;
-  border-bottom: 1px solid #fafafa;
-}
-
-#header .breadcrumbs span[aria-current='page'] {
-  font-weight: 700;
-}
-
-#header h1 {
-  font-size: 32px;
-  line-height: 1.2;
-  margin: 0;
-  color: #fafafa;
-}
-
-#header h1 a,
-#header h1 a:visited,
-#header h1 a:active {
-  color: #fafafa;
-  border: none;
-}
-
-#header h1 a:hover {
-  background-color: rgba(250, 250, 250, 0.15);
-  color: #fafafa;
-}
-
-.header-tagline {
-  margin: 0.6rem 0 0;
-  color: #fafafa;
-}
-
-.container {
-  padding-bottom: 3rem;
+#content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -332,55 +190,7 @@ input[type='checkbox'] {
   font-size: 0.9rem;
 }
 
-#footer {
-  background-color: #1565c0;
-  color: #fafafa;
-  margin-top: 40px;
-  font-size: 0.85em;
-  border-top: none;
-}
-
-.footer-inner {
-  padding-top: 1rem;
-  padding-bottom: 1.25rem;
-}
-
-.footer-inner p {
-  margin: 0;
-}
-
-#footer a,
-#footer a:visited,
-#footer a:active {
-  color: #fafafa;
-  border-bottom-color: rgba(250, 250, 250, 0.6);
-}
-
-#footer a:hover {
-  background-color: rgba(250, 250, 250, 0.15);
-  color: #fafafa;
-  border-bottom-color: #fafafa;
-}
-
 @media (prefers-color-scheme: dark) {
-  html,
-  body {
-    background-color: #121212;
-    color: #e0e0e0;
-  }
-
-  a,
-  a:visited,
-  a:active {
-    color: #64b5f6;
-    border-color: #1976d2;
-  }
-
-  a:hover {
-    background-color: #1e1e1e;
-    color: #90caf9;
-  }
-
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
@@ -388,45 +198,8 @@ input[type='checkbox'] {
     outline-color: #64b5f6;
   }
 
-  h1,
-  h2,
-  h3,
   legend {
     color: #64b5f6;
-  }
-
-  #header,
-  #footer {
-    background-color: #64b5f6;
-    color: #121212;
-  }
-
-  #header .breadcrumbs {
-    background-color: rgba(18, 18, 18, 0.12);
-    color: #121212;
-  }
-
-  #header .breadcrumbs a,
-  #header h1,
-  #header h1 a,
-  #header h1 a:visited,
-  #header h1 a:active,
-  .header-tagline,
-  #footer a,
-  #footer a:visited,
-  #footer a:active {
-    color: #121212;
-  }
-
-  #header .breadcrumbs a:hover {
-    border-bottom-color: #121212;
-  }
-
-  #header h1 a:hover,
-  #footer a:hover {
-    background-color: rgba(18, 18, 18, 0.1);
-    color: #121212;
-    border-bottom-color: #121212;
   }
 
   .panel {
@@ -486,10 +259,6 @@ input[type='checkbox'] {
 }
 
 @media (max-width: 560px) {
-  #header h1 {
-    font-size: 24px;
-  }
-
   input[type='number'],
   select {
     max-width: none;
