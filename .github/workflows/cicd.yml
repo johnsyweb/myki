@@ -47,7 +47,6 @@ jobs:
 
   lint-test:
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -64,19 +63,6 @@ jobs:
 
       - name: Install dependencies
         run: ./script/ci-install
-
-      - name: Restore dist cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
-        id: dist-cache
-        with:
-          path: website/dist
-          key: build-${{ hashFiles('**/aube-lock.yaml', 'website/**', 'src/**', 'scripts/**', 'vite.config.ts') }}
-
-      - name: Build if cache miss
-        if: steps.dist-cache.outputs.cache-hit != 'true'
-        run: |
-          aube exec playwright install --with-deps chromium
-          aube run build
 
       - name: Audit
         run: ./script/audit
