@@ -5,7 +5,7 @@ Calculator for whether locking in a half-price 365-day myki Pass before New Year
 [![CI/CD](https://github.com/johnsyweb/myki/actions/workflows/cicd.yml/badge.svg)](https://github.com/johnsyweb/myki/actions/workflows/cicd.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Victorian temporary half-price fares end around New Year 2027. A 365-day Pass bought while half-price still applies locks in the Pass purchase price — useful for regular Zone 1+2 or Zone 2 travellers, and a trap for Youth myki holders who already travel free. This tool compares that Pass with full myki Money and a full-price Pass, including weekend trips and an optional second year.
+Victorian temporary half-price fares end around New Year 2027. A 365-day Pass bought while half-price still applies locks in the Pass purchase price — useful for regular Zone 1+2 or Zone 2 travellers, and a trap for Youth myki holders who already travel free. This tool compares that Pass with full myki Money and a full-price Pass, including weekend trips and an optional second year. Full fares are the 2027 rates, which apply from 2 January 2027 alongside the end of half-price fares ([Gazette S 762](https://www.gazette.vic.gov.au/gazette/Gazettes2026/GG2026S762.pdf)).
 
 **Live:** [www.johnsy.com/myki/](https://www.johnsy.com/myki/)
 

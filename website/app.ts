@@ -62,7 +62,7 @@ function syncTurning18Visibility(fareType: FareType): void {
 
 function deadlineCopy(result: CalculatorResult): string {
   if (!result.dealAvailable) {
-    return 'Half-price lock-in has ended. Figures below use full Schedule 1 fares.';
+    return 'Half-price lock-in has ended. Figures below use the 2027 Schedule 1 fares.';
   }
   if (result.daysUntilDeadline === 0) {
     return 'Last day to lock in half-price Pass rates (buy by midnight AEDT).';
@@ -99,7 +99,7 @@ function comparisonHtml(result: CalculatorResult): string {
   const y1 = result.year1;
   const rows = [
     row('Half-price 365-day Pass (lock in now)', formatAud(y1.halfPass)),
-    row('Full-price 365-day Pass (after half-price)', formatAud(y1.fullPass)),
+    row('Full-price 365-day Pass (2027 rates)', formatAud(y1.fullPass)),
     row('myki Money at full 2027 rates (your year)', formatAud(y1.fullMoney)),
     row(
       'Saving vs full Money',
