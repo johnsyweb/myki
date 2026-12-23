@@ -13,11 +13,13 @@ Victorian temporary half-price fares end around New Year 2027. A 365-day Pass bo
 
 Open the live calculator and enter your fare type, zones, weekday days per week, weekend days per year, and leave weeks. The verdict updates as you type; the URL is shareable.
 
+A myki Pass must be activated within 12 months of purchase ([Conditions](https://www.vic.gov.au/victorian-public-transport-fares-and-ticketing-manual) cl 4.83). Once activated it runs for consecutive days from that day (cl 4.81) and expires at 3am after the last day ([Transport Victoria](https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass)). One card can record two Passes, but only one can be active; the second activates after the first expires and still has its own 12-month activation deadline (cl 4.85). If you buy two, activate the first before buying the second, and leave as long a gap as you safely can.
+
 Not official advice — confirm live fares on Transport Victoria before you buy.
 
 ## Help
 
-[GitHub Issues](https://github.com/johnsyweb/myki/issues) for bugs and ideas. Fare rules: [Transport Victoria](https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass).
+[GitHub Issues](https://github.com/johnsyweb/myki/issues) for bugs and ideas. Fare rules: [Transport Victoria](https://transport.vic.gov.au/tickets-and-payments/myki/myki-money-and-myki-pass) and the [Victorian Fares and Ticketing Conditions](https://www.vic.gov.au/victorian-public-transport-fares-and-ticketing-manual).
 
 ## Maintainers
 

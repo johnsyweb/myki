@@ -129,7 +129,7 @@ function comparisonHtml(result: CalculatorResult): string {
         ${row('Two years of full myki Money', formatAud(twoMoney))}
         ${row('Saving', formatAud(twoMoney - twoPass), twoMoney - twoPass > 0)}
       </tbody></table>
-      <p class="hint">Second Pass must be activated within 12 months of purchase.</p>`;
+      <p class="hint">The second Pass stays inactive until the first expires, and must still be activated within 12 months of its own purchase.</p>`;
   }
 
   return html;
