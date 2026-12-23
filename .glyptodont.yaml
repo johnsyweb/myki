@@ -1,0 +1,5 @@
+---
+# Matches the 7-day minimumReleaseAge: a temporary exclusion is stale after that.
+max_age_in_days: 7
+documentation_files:
+  - README.md

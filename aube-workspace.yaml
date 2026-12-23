@@ -9,14 +9,6 @@ overrides:
   minimatch: '>=11.0.1'
   glob: '>=14.0.2'
   tinypool: '>=2.1.2'
-# Security bumps younger than the cooling window (remove once aged in).
-minimumReleaseAgeExclude:
-  - minimatch
-  - glob
-  - tinypool
-  - vitest
-  - '@vitest/coverage-v8'
-  - '@vitest/mocker'
 # chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
 # chrome-devtools-npm@google.com with registry signatures only. aube does not
 # count those as trust evidence, so Chrome-for-Testing version lines (157+)

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+glyptodont_image="johnsyweb/glyptodont:1.2.1@sha256:02e1d6d6d91db70ddec0380cea301ac6601882a92e5d3960ab163fb175480e8f"
+
+# Marker ages come from git blame; a shallow clone makes every line look as new
+# as the tip commit, so the age check would silently pass.
+require_full_history() {
+  if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    echo "script/todos needs full git history; run 'git fetch --unshallow' (fetch-depth: 0 in CI)." >&2
+    exit 1
+  fi
+}
+
+require_full_history
+
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/src" \
+  "$glyptodont_image" \
+  --directory /src
